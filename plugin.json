@@ -1,0 +1,17 @@
+{
+  "name": "blood-browser",
+  "displayName": "Blood Browser",
+  "version": "0.1.0",
+  "description": "Lightweight ~26 MB headless browser MCP server (no Chromium) for fast Markdown extraction, SPA reads, links, forms, and lightweight automation in Antigravity.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "omijh",
+    "url": "https://github.com/omijh"
+  },
+  "repository": "https://github.com/omijh/antigravity-blood-browser",
+  "suggestedPrompts": [
+    "Fetch clean Markdown from https://example.com with Blood Browser",
+    "Inspect links and structured data on this page using Blood Browser",
+    "Check whether Blood Browser is installed and working properly"
+  ]
+}

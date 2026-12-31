@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blood-browser": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "if command -v blood-browser >/dev/null 2>&1; then exec blood-browser mcp; elif [ -x \"$HOME/.local/bin/blood-browser\" ]; then exec \"$HOME/.local/bin/blood-browser\" mcp; elif [ -x /usr/local/bin/blood-browser ]; then exec /usr/local/bin/blood-browser mcp; else echo 'blood-browser binary not found. Install it explicitly with: curl -fsSL https://raw.githubusercontent.com/context-dot-dev/blood-browser/main/install.sh | sh' >&2; exit 127; fi"
+      ]
+    }
+  }
+}
