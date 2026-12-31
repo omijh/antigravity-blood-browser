@@ -2,7 +2,7 @@
 
 An Antigravity plugin that packages [Blood Browser](https://github.com/context-dot-dev/blood-browser) — a lightweight **~26 MB headless browser** written from scratch with **no Chromium** — as a plug-and-play MCP server with routing rules and a workflow skill.
 
-Clone, run `./install.sh`, restart Antigravity, and you're done — **no manual `mcp_config.json` editing required**.
+Extract the prebuilt archive (or run `./install.sh`), restart Antigravity, and you're done — **no manual `mcp_config.json` editing required**.
 
 ## Why Use It?
 
@@ -19,19 +19,35 @@ Clone, run `./install.sh`, restart Antigravity, and you're done — **no manual 
 
 This plugin deliberately uses a **safe default** launcher:
 
-- **No silent auto-downloads at runtime:** `mcp_config.json` never runs `curl | sh` behind your back when Antigravity starts. It only searches `PATH`, `~/.local/bin/blood-browser`, and `/usr/local/bin/blood-browser`, and fails with a clear install command if missing.
-- **Explicit binary install:** Running `./install.sh` calls the official upstream installer with SHA-256 checksum verification and `--update-mode off`.
+- **No silent auto-downloads at runtime:** `mcp_config.json` never runs `curl | sh` behind your back when Antigravity starts. It checks the bundled plugin binary (`~/.gemini/config/plugins/blood-browser/bin/blood-browser`), then `PATH`, `~/.local/bin/blood-browser`, and `/usr/local/bin/blood-browser`, and exits cleanly with an install command if missing.
+- **Explicit binary install:** Running `./install.sh` (or downloading a prebuilt release archive) verifies upstream SHA-256 checksums with `--update-mode off`.
 - **Sandboxed defaults:** Launches `blood-browser mcp` with local file access and private network access **off** by default.
 - **Untrusted data guardrails:** Included `rules/AGENTS.md` and `skills/blood-browser/SKILL.md` instruct agents to treat page output as untrusted data and confirm side effects.
 
 ## Prerequisites
 
-- **macOS (Apple Silicon, macOS 15+)** or **Linux (`x86_64` with AVX2 / `arm64` with Armv8.2)** — see [upstream releases](https://github.com/context-dot-dev/blood-browser/releases) for full compatibility.
+- **Prebuilt binary release:** No separate install required (`macos-arm64`, `linux-x86_64`, `linux-arm64`, `windows-x86_64`) — bundles upstream `blood-browser` `v0.1.14`.
+- **From source:** macOS (Apple Silicon, macOS 15+) or Linux (`x86_64` with AVX2 / `arm64` with Armv8.2) — see [upstream releases](https://github.com/context-dot-dev/blood-browser/releases) for full compatibility.
 - **Antigravity**
 
 ## Installation
 
-### Recommended (One-Step Plugin + Binary)
+### Option A: Prebuilt Native Binary (Recommended)
+
+Download the archive for your platform from [GitHub Releases](https://github.com/omijh/antigravity-blood-browser/releases) and extract it into your Antigravity plugins folder so that `~/.gemini/config/plugins/blood-browser/plugin.json` exists:
+
+```sh
+mkdir -p ~/.gemini/config/plugins
+tar -xzf blood-browser-antigravity-macos-arm64.tar.gz -C ~/.gemini/config/plugins
+```
+
+*(Replace `macos-arm64` with `linux-x86_64` or `linux-arm64` on Linux. On Windows, extract `blood-browser-antigravity-windows-x86_64.zip` into `%USERPROFILE%\.gemini\config\plugins\`.)*
+
+Restart or reload Antigravity. You’ll see **Blood Browser** under **Plugins → Installed**, with all **24 MCP tools** ready:
+
+`goto`, `search`, `markdown`, `html`, `screenshot`, `links`, `tree`, `elements`, `forms`, `structured_data`, `find`, `click`, `hover`, `fill`, `select`, `check`, `press`, `scroll`, `wait`, `extract`, `evaluate`, `cookies`, `tabs`, `upload`
+
+### Option B: From Source (`./install.sh`)
 
 ```sh
 git clone https://github.com/omijh/antigravity-blood-browser.git
@@ -40,17 +56,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Then restart or reload Antigravity. You’ll see **Blood Browser** under **Plugins → Installed**, with all **24 MCP tools** ready:
-
-`goto`, `search`, `markdown`, `html`, `screenshot`, `links`, `tree`, `elements`, `forms`, `structured_data`, `find`, `click`, `hover`, `fill`, `select`, `check`, `press`, `scroll`, `wait`, `extract`, `evaluate`, `cookies`, `tabs`, `upload`
-
-### Manual Install (If You Already Have `blood-browser`)
-
-```sh
-git clone https://github.com/omijh/antigravity-blood-browser.git ~/.gemini/config/plugins/blood-browser
-```
-
-Or pass `--skip-binary` to `./install.sh`.
+Or pass `--skip-binary` if you already have `blood-browser` installed on `PATH` / `~/.local/bin`.
 
 ### Migrating From a Standalone `mcp_config.json` Entry
 
@@ -66,14 +72,14 @@ Once enabled, just ask Antigravity naturally:
 ## Uninstall
 
 1. Disable or uninstall **Blood Browser** from Antigravity's **Plugins → Installed** page (or delete `~/.gemini/config/plugins/blood-browser`).
-2. *(Optional)* Remove the native binary:
+2. *(Optional)* Remove any standalone binary:
    ```sh
    rm -f ~/.local/bin/blood-browser ~/.local/bin/.blood-browser-installer
    ```
 
 ## Credits
 
-- Upstream browser: [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser)
+- Upstream browser: [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) (bundled `NOTICES.txt` included in release archives)
 - Plugin layout modeled after [omijh/antigravity-tokeneconomizer](https://github.com/omijh/antigravity-tokeneconomizer)
 
 ## License
